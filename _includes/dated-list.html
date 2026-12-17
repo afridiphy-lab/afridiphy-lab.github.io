@@ -1,0 +1,27 @@
+{%- comment -%}
+  A list of dated items (news, CV timeline, teaching).
+  Item fields: date, title, where, text (Markdown), url.
+  Usage: {% include dated-list.html items=site.data.news limit=6 %}
+{%- endcomment -%}
+{%- assign lim = include.limit | default: 999 -%}
+{%- assign with_dates = include.items | where_exp: "item", "item.date" -%}
+<ol class="dated{% if with_dates.size == 0 %} dated--plain{% endif %}">
+{%- for item in include.items limit: lim %}
+  <li class="dated-item">
+    {%- if with_dates.size > 0 %}
+    <p class="dated-when">{{ item.date }}</p>
+    {%- endif %}
+    <div class="dated-what">
+      {%- if item.title %}
+      <p class="dated-title">{% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</p>
+      {%- endif -%}
+      {%- if item.where %}
+      <p class="dated-where">{{ item.where }}</p>
+      {%- endif -%}
+      {%- if item.text %}
+      <p class="dated-text">{{ item.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+      {%- endif %}
+    </div>
+  </li>
+{%- endfor %}
+</ol>

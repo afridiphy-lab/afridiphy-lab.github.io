@@ -1,0 +1,74 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  TEACHING & OUTREACH PAGE
+#  Each section has a heading (shown in the left margin) and a list of items.
+#  Item fields (all optional except title):
+#    date:  e.g. 2022 – present
+#    title: the role or award
+#    where: organisation
+#    text:  one or two sentences
+#    url:   makes the title a link
+# ═══════════════════════════════════════════════════════════════════════
+
+- heading: Teaching
+  items:
+    - date: 2022 – present
+      title: Mentor, Astronomy Course Sessions
+      where: Jamal Nazrul Islam Astronomy Club
+    - date: 2021 – 2022
+      title: Demonstrator, Robotics Hands-on Sessions
+      where: Brighten Bangladesh
+    - date: 2020 – 2021
+      title: Physics Teacher
+      where: Jashore English School and College (JESC), Bangladesh
+
+- heading: Outreach and service
+  items:
+    - date: 2020 – 2022
+      title: President, Jamal Nazrul Islam Astronomy Club
+      where: Jashore University of Science and Technology
+    - date: 2021 – 2022
+      title: Volunteer, International Astronomical Union (IAU)
+    - date: 2021 – 2022
+      title: Citizen scientist, Pune Knowledge Cluster
+      text: Identified galaxies and gathered information on celestial objects.
+    - date: 2020 – 2022
+      title: Research assistant, Bangladesh Advance Robotics Research Centre
+      text: Mentorship programs building science, engineering and technology skills.
+
+- heading: Robotics guides
+  intro: Step-by-step build guides for students, hosted on my earlier Google Site.
+  items:
+    - title: Line-follower robot module
+      text: A hands-on STEM module where students build a robot that tracks a line with infrared sensors, using Arduino and an L298N motor driver.
+      url: https://sites.google.com/view/almojahidafridi/project
+    - title: DIY soccer robot
+      text: A Bluetooth-controlled robot that dribbles and kicks, driven from a smartphone.
+      url: https://sites.google.com/view/almojahidafridi/project
+    - title: Remote-controlled battle bot
+      text: A beginner's guide to the components, chassis and build plan of a microcontroller-based battle robot.
+      url: https://sites.google.com/view/almojahidafridi/project
+
+- heading: Memberships and awards
+  items:
+    - date: 2021 – present
+      title: Member, American Physical Society (APS)
+    - date: 2021 – 2023
+      title: Member, Materials Research Society (MRS)
+    - date: "2021"
+      title: Merit Scholarship
+      where: Internal scholarship award, Jashore University of Science and Technology
+    - date: "2021"
+      title: Regional Award, Best International Service
+      where: Rotaract Club of Jashore Progoti
+    - date: "2020"
+      title: Champion Prize, Asian Parliamentary Debate
+      where: Department of Physics, Jashore University of Science and Technology
+    - date: "2020"
+      title: Second Prize, British Parliamentary Debate
+      where: Department of Physics, Jashore University of Science and Technology
+    - date: "2020"
+      title: Second Prize, Public Speaking
+      where: Jashore University of Science and Technology
+    - date: "2020"
+      title: Champion Prize, Comics Writing
+      where: South Asia Centre for Media in Development

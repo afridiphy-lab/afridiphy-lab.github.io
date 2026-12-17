@@ -1,0 +1,112 @@
+---
+layout: default
+---
+{%- assign a = site.author -%}
+<section class="hero" aria-labelledby="hero-name">
+  <div class="wrap hero-grid">
+    <div class="hero-intro">
+      <h1 class="hero-name" id="hero-name">{{ a.name }}</h1>
+      <p class="hero-role">{{ a.role }} at {{ a.institution }}</p>
+      <p class="hero-tagline">{{ page.tagline }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ a.cv | relative_url }}">{% include icon.html name="download" %}<span>Download CV</span></a>
+        <a class="btn btn-quiet" href="mailto:{{ a.email }}">Email me</a>
+      </div>
+      {% include profile-links.html %}
+    </div>
+
+    <figure class="specimen" data-network>
+      <div class="specimen-view">
+        <canvas class="specimen-canvas" aria-hidden="true"></canvas>
+        <p class="specimen-readout" data-readout aria-live="polite">Click the network to send a radiation hit.</p>
+      </div>
+      <figcaption class="specimen-caption">
+        <div class="specimen-controls">
+          <div class="segmented" role="group" aria-label="Arrangement of the weak bonds">
+            <button type="button" data-mode="percolating" aria-pressed="true">Percolating</button>
+            <button type="button" data-mode="clustered" aria-pressed="false">Clustered</button>
+          </div>
+          <button type="button" class="btn-hit" data-hit>{% include icon.html name="burst" %}<span>Send a hit</span></button>
+        </div>
+        <p><span class="fig-label">Fig. 1.</span> {{ page.figure_caption }}</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="about-title">
+  <div class="wrap band-grid">
+    <div class="band-head">
+      <h2 class="band-title" id="about-title">About</h2>
+      {%- assign photo = site.static_files | where: "path", a.photo | first %}
+      <div class="portrait{% unless photo %} portrait--initials{% endunless %}">
+        {%- if photo -%}
+        <img src="{{ a.photo | relative_url }}" alt="Portrait of {{ a.name }}" width="400" height="500">
+        {%- else -%}
+        <span aria-hidden="true">{{ a.initials }}</span>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="band-body">
+      <div class="lede">{{ content }}</div>
+      {%- if page.facts %}
+      <dl class="facts">
+        {%- for f in page.facts %}
+        <div class="fact"><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
+        {%- endfor %}
+      </dl>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="research-title">
+  <div class="wrap band-grid">
+    <div class="band-head"><h2 class="band-title" id="research-title">Research</h2></div>
+    <div class="band-body">
+      <ul class="interests">
+        {%- for item in page.interests %}
+        <li><h3>{{ item.title }}</h3><p>{{ item.text }}</p></li>
+        {%- endfor %}
+      </ul>
+      <p class="band-more"><a href="{{ '/research.html' | relative_url }}">Read about my research</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="news-title">
+  <div class="wrap band-grid">
+    <div class="band-head"><h2 class="band-title" id="news-title">News</h2></div>
+    <div class="band-body">
+      {% include dated-list.html items=site.data.news limit=site.news_on_home %}
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="pubs-title">
+  <div class="wrap band-grid">
+    <div class="band-head"><h2 class="band-title" id="pubs-title">Selected publications</h2></div>
+    <div class="band-body pubs">
+      {%- assign selected = site.data.publications | where: "selected", true | sort: "year" | reverse -%}
+      {%- for p in selected %}
+      {% include publication.html pub=p %}
+      {%- endfor %}
+      <p class="band-more"><a href="{{ '/publications.html' | relative_url }}">All publications and talks</a></p>
+    </div>
+  </div>
+</section>
+
+{%- assign same_as = "" | split: "" -%}
+{%- for l in site.links -%}{%- if l[1] and l[1] != "" -%}{%- assign same_as = same_as | push: l[1] -%}{%- endif -%}{%- endfor %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ a.name | jsonify }},
+  "jobTitle": {{ a.role | jsonify }},
+  "affiliation": { "@type": "CollegeOrUniversity", "name": {{ a.institution | jsonify }} },
+  "email": {{ a.email | prepend: "mailto:" | jsonify }},
+  "url": {{ "/" | absolute_url | jsonify }},
+  "sameAs": {{ same_as | jsonify }}
+}
+</script>

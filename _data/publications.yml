@@ -1,0 +1,85 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  PUBLICATIONS AND PRESENTATIONS
+#  Newest first within each type. Put every title in "quotes".
+#
+#  type:     journal       -> listed under "Journal articles"
+#            presentation  -> listed under "Talks and posters"
+#  authors:  in order, each in "quotes"; your own name (citation_name in
+#            _config.yml) is printed in bold automatically
+#  status:   only while unpublished, e.g. "Under review" or "In preparation"
+#  doi:      just the DOI itself, e.g. 10.1088/1402-4896/ad38e9
+#  links:    optional extra buttons (a label and an address)
+#  selected: true  -> also shown on the home page
+#
+#  The BibTeX button is generated automatically from these fields.
+# ═══════════════════════════════════════════════════════════════════════
+
+# ─── Journal articles ──────────────────────────────────────────────────
+
+- type: journal
+  title: "First-principle investigation of lead-free double perovskites Cs₂MScCl₆ (M = Na, K) for optoelectronic and thermoelectric applications"
+  authors: ["A. M. Afridi", "N. A. Nipa", "M. A. Rashid"]
+  journal: "Physica Scripta"
+  volume: 99
+  issue: 5
+  article: "055938"
+  year: 2024
+  doi: "10.1088/1402-4896/ad38e9"
+  links:
+    - label: "Manuscript PDF"
+      url: "https://drive.google.com/file/d/11r1llCHTJxDsjN1k19RTPK5r4t46hAOn/view?usp=sharing"
+  selected: true
+
+- type: journal
+  title: "Band gap and optical property modulation under pressure in vacancy-ordered double perovskite Cs₂SeCl₆"
+  authors: ["N. A. Nipa", "A. M. Afridi", "M. A. Rashid"]
+  journal: "Computational and Theoretical Chemistry"
+  volume: 1235
+  article: "114572"
+  year: 2024
+  doi: "10.1016/j.comptc.2024.114572"
+  links:
+    - label: "Preprint (SSRN)"
+      url: "https://doi.org/10.2139/ssrn.4543100"
+  selected: true
+
+- type: journal
+  title: "DFT insights on the magnetic and optoelectronic characteristics of XP (X = La, Ce) compounds"
+  authors: ["A. M. Afridi", "N. A. Nipa", "M. A. Rashid"]
+  status: "To be submitted"
+
+# ─── Talks and posters ─────────────────────────────────────────────────
+
+- type: presentation
+  kind: "Poster"
+  title: "Screening amorphous ternary metal oxides for radiation-tolerant electron conducting layers"
+  authors: ["A. M. Afridi"]
+  event: "2026 Miners Solving for Tomorrow Research Conference"
+  place: "Missouri University of Science and Technology, Rolla, MO, USA"
+  date: "April 2, 2026"
+  year: 2026
+  selected: true
+
+- type: presentation
+  title: "Exploring the Potential of Lead-free Cs₂MScCl₆ (M = Na, K) Perovskites in Optoelectronic and Thermoelectric Applications: A DFT Study"
+  authors: ["A. M. Afridi", "N. A. Nipa", "M. A. Rashid"]
+  event: "1st National Conference on Advances in Science and Technology 2023"
+  place: "Bangladesh University of Engineering and Technology, Bangladesh"
+  date: "December 2023"
+  year: 2023
+
+- type: presentation
+  title: "First-principle calculations for the assessment of pressure-driven alterations in the structural, elastic, electronic, and optical properties of vacancy-ordered double perovskite Cs₂SeCl₆"
+  authors: ["N. A. Nipa", "A. M. Afridi", "M. A. Rashid"]
+  event: "8th Conference of the Bangladesh Crystallographic Association"
+  place: "University of Dhaka, Bangladesh"
+  date: "November 2023"
+  year: 2023
+
+- type: presentation
+  title: "The electronic, magnetic and optical properties of Lanthanum Phosphide and Cerium Phosphide using first-principle calculation"
+  authors: ["A. M. Afridi", "N. A. Nipa", "M. A. Rashid"]
+  event: "International Conference on Physics 2022"
+  place: "Bangladesh Physical Society, Bangladesh"
+  date: "May 2022"
+  year: 2022

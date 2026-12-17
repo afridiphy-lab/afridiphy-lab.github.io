@@ -1,0 +1,8 @@
+{%- comment -%}
+  Author list: "A, B, and C". Your own name (author.citation_name) is bold.
+{%- endcomment -%}
+{%- assign n = include.authors | size -%}
+{%- for a in include.authors -%}
+{%- unless forloop.first -%}{%- if forloop.last -%}{%- if n > 2 -%},{%- endif %} and {% else -%}, {% endif -%}{%- endunless -%}
+{%- if a == site.author.citation_name -%}<strong class="me">{{ a }}</strong>{%- else -%}{{ a }}{%- endif -%}
+{%- endfor -%}

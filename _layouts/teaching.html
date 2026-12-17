@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{% include page-head.html %}
+{%- for s in site.data.teaching %}
+<section class="band{% if forloop.first %} band--first{% endif %}">
+  <div class="wrap band-grid">
+    <div class="band-head"><h2 class="band-title">{{ s.heading }}</h2></div>
+    <div class="band-body">
+      {%- if s.intro %}
+      <p class="band-intro">{{ s.intro }}</p>
+      {%- endif %}
+      {% include dated-list.html items=s.items %}
+    </div>
+  </div>
+</section>
+{%- endfor %}
+{{ content }}

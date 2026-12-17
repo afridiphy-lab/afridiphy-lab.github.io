@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="page-kicker"><a href="{{ '/notes.html' | relative_url }}">Notes</a>{% if page.topic %} on {{ page.topic }}{% endif %}</p>
+      <h1>{{ page.title }}</h1>
+      {%- if page.summary %}
+      <p class="page-intro">{{ page.summary }}</p>
+      {%- endif %}
+    </div>
+  </header>
+  <div class="wrap page-body">
+    <div class="prose">
+      {%- if page.external_url %}
+      <p>This note is on my earlier Google Site: <a href="{{ page.external_url }}">read it there</a>.</p>
+      {%- endif %}
+{{ content }}
+    </div>
+  </div>
+</article>

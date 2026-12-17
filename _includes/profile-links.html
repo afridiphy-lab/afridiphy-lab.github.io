@@ -1,0 +1,11 @@
+{%- comment -%} Profile links from _config.yml; empty ones are skipped. {%- endcomment -%}
+{%- assign profile_keys = "google_scholar,orcid,researchgate,linkedin,github,x" | split: "," -%}
+{%- assign profile_names = "Google Scholar,ORCID,ResearchGate,LinkedIn,GitHub,X" | split: "," -%}
+<ul class="profiles">
+{%- for key in profile_keys -%}
+  {%- assign url = site.links[key] -%}
+  {%- if url and url != "" %}
+  <li><a href="{{ url }}" rel="me">{{ profile_names[forloop.index0] }}</a></li>
+  {%- endif -%}
+{%- endfor %}
+</ul>

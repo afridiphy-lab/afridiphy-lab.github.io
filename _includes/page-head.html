@@ -1,0 +1,9 @@
+<header class="page-head">
+  <div class="wrap">
+    <h1>{{ page.heading | default: page.title }}</h1>
+    {%- if page.intro %}
+    <p class="page-intro">{{ page.intro }}</p>
+    {%- endif %}
+    {{ include.actions }}
+  </div>
+</header>

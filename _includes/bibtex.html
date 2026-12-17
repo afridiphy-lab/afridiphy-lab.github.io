@@ -1,0 +1,53 @@
+{%- comment -%}
+  BibTeX built from the fields in _data/publications.yml.
+  Subscript digits (Cs₂SeCl₆) become LaTeX ($_2$); the title is double-braced
+  so bibliography styles keep its capitalisation.
+{%- endcomment -%}
+{%- assign p = include.pub -%}
+{%- assign t = p.title | replace: "₀", "$_0$" | replace: "₁", "$_1$" | replace: "₂", "$_2$" | replace: "₃", "$_3$" | replace: "₄", "$_4$" | replace: "₅", "$_5$" | replace: "₆", "$_6$" | replace: "₇", "$_7$" | replace: "₈", "$_8$" | replace: "₉", "$_9$" -%}
+{%- assign who = p.authors | join: " and " -%}
+{%- if p.type == "presentation" -%}
+  {%- assign entry = "misc" -%}
+{%- elsif p.journal -%}
+  {%- assign entry = "article" -%}
+{%- else -%}
+  {%- assign entry = "unpublished" -%}
+{%- endif -%}
+{%- capture bib -%}
+@{{ entry }}{{ "{" }}{{ include.key }},
+  author       = {{ "{" }}{{ who }}},
+  title        = {{ "{" }}{{ "{" }}{{ t }}}},
+{%- if entry == "article" %}
+  journal      = {{ "{" }}{{ p.journal }}},
+{%- if p.volume %}
+  volume       = {{ "{" }}{{ p.volume }}},
+{%- endif %}
+{%- if p.issue %}
+  number       = {{ "{" }}{{ p.issue }}},
+{%- endif %}
+{%- if p.article %}
+  pages        = {{ "{" }}{{ p.article }}},
+{%- endif %}
+{%- elsif entry == "misc" %}
+  howpublished = {{ "{" }}{% if p.kind %}{{ p.kind }} presented{% else %}Presented{% endif %} at the {{ p.event }}{% if p.place %}, {{ p.place }}{% endif %}},
+{%- if p.date %}
+  note         = {{ "{" }}{{ p.date }}},
+{%- endif %}
+{%- else %}
+  note         = {{ "{" }}{{ p.status | default: "Unpublished" }}},
+{%- endif %}
+{%- if p.year %}
+  year         = {{ "{" }}{{ p.year }}},
+{%- endif %}
+{%- if p.doi %}
+  doi          = {{ "{" }}{{ p.doi }}},
+{%- endif %}
+}
+{%- endcapture -%}
+<details class="bib">
+  <summary class="chip">BibTeX</summary>
+  <div class="bib-box">
+    <pre><code>{{ bib | escape }}</code></pre>
+    <button type="button" class="chip bib-copy" data-copy>Copy</button>
+  </div>
+</details>

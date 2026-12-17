@@ -1,0 +1,42 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  NEWS (home page)
+#  Newest first: add new items at the TOP of this list.
+#  "text" can use Markdown: *italic*, **bold**, [link text](https://...)
+#  Copy this template for a new item (keep the two spaces before "text"):
+#
+#  - date: Jan 2027
+#    text: Gave a talk on ... at the ... meeting.
+# ═══════════════════════════════════════════════════════════════════════
+
+- date: Apr 2026
+  text: >-
+    Presented a poster, *Screening amorphous ternary metal oxides for
+    radiation-tolerant electron conducting layers*, at the Miners Solving for
+    Tomorrow Research Conference at Missouri S&T.
+
+- date: Aug 2024
+  text: Started my Ph.D. in Physics at Missouri University of Science and Technology.
+
+- date: "2024"
+  text: >-
+    Two papers published: lead-free Cs₂MScCl₆ double perovskites in
+    [*Physica Scripta*](https://doi.org/10.1088/1402-4896/ad38e9), and
+    pressure-tuned Cs₂SeCl₆ in
+    [*Computational and Theoretical Chemistry*](https://doi.org/10.1016/j.comptc.2024.114572).
+
+- date: Dec 2023
+  text: >-
+    Presented our DFT study of lead-free Cs₂MScCl₆ (M = Na, K) perovskites at
+    the 1st National Conference on Advances in Science and Technology, BUET,
+    Bangladesh.
+
+- date: Nov 2023
+  text: >-
+    Co-authored work on pressure-driven changes in vacancy-ordered Cs₂SeCl₆,
+    presented at the 8th Conference of the Bangladesh Crystallographic
+    Association, University of Dhaka.
+
+- date: May 2022
+  text: >-
+    Presented our first-principles study of LaP and CeP at the International
+    Conference on Physics 2022, Bangladesh Physical Society.

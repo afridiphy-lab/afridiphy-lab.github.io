@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{%- capture actions -%}
+{%- if site.links.google_scholar != "" or site.links.orcid != "" -%}
+<p class="page-actions">
+  {%- if site.links.google_scholar != "" %}<a class="btn btn-quiet" href="{{ site.links.google_scholar }}">Google Scholar</a>{% endif -%}
+  {%- if site.links.orcid != "" %}<a class="btn btn-quiet" href="{{ site.links.orcid }}">ORCID</a>{% endif -%}
+</p>
+{%- endif -%}
+{%- endcapture -%}
+{% include page-head.html actions=actions %}
+{%- assign journal = site.data.publications | where: "type", "journal" -%}
+{%- assign talks = site.data.publications | where: "type", "presentation" %}
+
+<section class="band band--first" aria-labelledby="journal-title">
+  <div class="wrap band-grid">
+    <div class="band-head"><h2 class="band-title" id="journal-title">Journal articles</h2></div>
+    <div class="band-body pubs">
+      {%- for p in journal %}
+      {% include publication.html pub=p %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="talks-title">
+  <div class="wrap band-grid">
+    <div class="band-head"><h2 class="band-title" id="talks-title">Talks and posters</h2></div>
+    <div class="band-body pubs">
+      {%- for p in talks %}
+      {% include publication.html pub=p %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{{ content }}

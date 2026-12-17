@@ -1,0 +1,31 @@
+{%- comment -%}
+  One entry from _data/publications.yml.  Usage: {% include publication.html pub=p %}
+{%- endcomment -%}
+{%- assign p = include.pub -%}
+{%- assign first_author = p.authors | first | split: " " | last | slugify -%}
+{%- assign first_word = p.title | slugify | split: "-" | first -%}
+{%- capture pub_key -%}{{ first_author }}{{ p.year }}{{ first_word }}{%- endcapture -%}
+<article class="pub" id="{{ pub_key }}">
+  <p class="pub-year">{{ p.year }}</p>
+  <div class="pub-body">
+    <h3 class="pub-title">{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+    <p class="pub-authors">{% include authors.html authors=p.authors %}</p>
+    <p class="pub-venue">
+      {%- if p.type == "presentation" -%}
+        {{ p.kind | default: "Presented" }} at the {{ p.event }}{% if p.place %}, {{ p.place }}{% endif %}{% if p.date %}, {{ p.date }}{% endif %}.
+      {%- elsif p.journal -%}
+        <cite>{{ p.journal }}</cite>{% if p.volume %} <b class="pub-volume">{{ p.volume }}</b>{% endif %}{% if p.article %}, {{ p.article }}{% endif %}{% if p.year %} ({{ p.year }}){% endif %}
+      {%- endif -%}
+      {%- if p.status %} <span class="pub-status">{{ p.status }}</span>{% endif -%}
+    </p>
+    <div class="pub-links">
+      {%- if p.doi %}
+      <a class="chip" href="https://doi.org/{{ p.doi }}">DOI</a>
+      {%- endif -%}
+      {%- for l in p.links %}
+      <a class="chip" href="{{ l.url }}">{{ l.label }}</a>
+      {%- endfor %}
+      {% include bibtex.html pub=p key=pub_key %}
+    </div>
+  </div>
+</article>

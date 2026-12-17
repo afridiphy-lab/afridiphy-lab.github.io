@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{% include page-head.html %}
+{%- assign notes = site.notes | sort: "order" %}
+<section class="band band--first" aria-labelledby="notes-title">
+  <div class="wrap band-grid">
+    <div class="band-head"><h2 class="band-title" id="notes-title">All notes</h2></div>
+    <div class="band-body">
+      <ul class="note-list">
+        {%- for n in notes %}
+        <li>
+          {%- if n.topic %}<p class="note-topic">{{ n.topic }}</p>{% endif %}
+          <h3>
+            {%- if n.external_url -%}
+            <a href="{{ n.external_url }}">{{ n.title }}{% include icon.html name="external" %}<span class="visually-hidden"> (on my Google Site)</span></a>
+            {%- else -%}
+            <a href="{{ n.url | relative_url }}">{{ n.title }}</a>
+            {%- endif -%}
+          </h3>
+          {%- if n.summary %}<p class="note-summary">{{ n.summary }}</p>{% endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{{ content }}

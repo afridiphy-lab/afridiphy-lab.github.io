@@ -1,0 +1,21 @@
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>Menu</button>
+    <div class="site-menu" id="site-menu">
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          {%- for item in site.navigation %}
+            {%- assign current = false -%}
+            {%- if page.url == item.url -%}{%- assign current = true -%}{%- endif -%}
+            {%- if page.collection == "notes" and item.url == "/notes.html" -%}{%- assign current = true -%}{%- endif %}
+          <li><a href="{{ item.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ item.title | escape }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Use dark theme" data-theme-toggle>
+        {%- include icon.html name="moon" -%}{%- include icon.html name="sun" -%}
+      </button>
+    </div>
+  </div>
+</header>

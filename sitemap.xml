@@ -1,0 +1,17 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in site.html_pages %}
+  {%- unless p.sitemap == false %}
+  <url><loc>{{ p.url | absolute_url | xml_escape }}</loc><lastmod>{{ site.time | date_to_xmlschema }}</lastmod></url>
+  {%- endunless %}
+{%- endfor %}
+{%- for n in site.notes %}
+  {%- unless n.external_url %}
+  <url><loc>{{ n.url | absolute_url | xml_escape }}</loc><lastmod>{{ site.time | date_to_xmlschema }}</lastmod></url>
+  {%- endunless %}
+{%- endfor %}
+</urlset>

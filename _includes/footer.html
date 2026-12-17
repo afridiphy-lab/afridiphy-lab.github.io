@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <p class="footer-name">{{ site.author.name }}</p>
+    <p class="footer-address">{{ site.author.department }}<br>{{ site.author.institution }}<br>{{ site.author.location }}</p>
+    <div class="footer-contact">
+      <p><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+      {% include profile-links.html %}
+    </div>
+    <p class="footer-meta">Updated {{ site.time | date: "%B %Y" }}</p>
+  </div>
+</footer>

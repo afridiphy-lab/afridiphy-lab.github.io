@@ -1,0 +1,92 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  SITE SETTINGS
+#  Edit the values after the colons, then click "Commit changes".
+#  Your site updates about a minute later.
+#  Tip: keep the spaces at the start of each line exactly as they are.
+# ═══════════════════════════════════════════════════════════════════════
+
+title: Al Mojahid Afridi
+description: >-
+  Al Mojahid Afridi is a Ph.D. student in Physics at Missouri University of
+  Science and Technology, studying how bond networks in amorphous oxide
+  semiconductors control electron transport and radiation tolerance.
+
+author:
+  name: Al Mojahid Afridi
+  citation_name: A. M. Afridi        # your name as it appears in author lists (printed in bold)
+  initials: AMA                      # shown on the home page until you add a photo
+  role: Ph.D. student in Physics
+  department: Department of Physics
+  institution: Missouri University of Science and Technology
+  location: Rolla, Missouri, USA
+  email: afridi.phy@gmail.com
+  photo: /assets/img/portrait.jpg    # upload a photo with exactly this name (portrait shape)
+  cv: /assets/files/Afridi_CV.pdf    # replace this PDF to update your CV
+
+# Profile links. Paste the full address; leave "" to hide a link.
+links:
+  google_scholar: ""                 # e.g. https://scholar.google.com/citations?user=XXXXXXXX
+  orcid: https://orcid.org/0009-0003-1595-347X
+  researchgate: ""
+  linkedin: https://www.linkedin.com/in/al-mojahid-afridi-b17837175
+  github: ""
+  x: ""
+
+# Colours (any hex colour code).
+#   accent    = main colour: buttons, links, the figure background
+#   highlight = the gold of the weak bonds and small details
+# Other combinations that work well: navy "#1F3A5F" with "#D9A441",
+# or burgundy "#6B1E3A" with "#C9A04A".
+colors:
+  accent: "#1E4D3B"
+  highlight: "#C29A3A"
+
+# Menu at the top of every page (the order here is the order on the site).
+navigation:
+  - title: Research
+    url: /research.html
+  - title: Publications
+    url: /publications.html
+  - title: CV
+    url: /cv.html
+  - title: Teaching & Outreach
+    url: /teaching.html
+  - title: Notes
+    url: /notes.html
+
+# How many news items the home page shows.
+news_on_home: 6
+
+
+# ───────────────────────────────────────────────────────────────────────
+#  Technical settings. You don't need to change anything below this line.
+# ───────────────────────────────────────────────────────────────────────
+lang: en
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+  hard_wrap: false
+
+collections:
+  notes:
+    output: true
+    permalink: /notes/:name.html
+
+defaults:
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: note
+  - scope:
+      path: ""
+    values:
+      layout: page
+
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor

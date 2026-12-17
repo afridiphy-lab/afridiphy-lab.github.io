@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{%- capture actions -%}
+<p class="page-actions"><a class="btn btn-primary" href="{{ site.author.cv | relative_url }}" download>{% include icon.html name="download" %}<span>Download PDF</span></a></p>
+{%- endcapture -%}
+{% include page-head.html actions=actions %}
+
+<section class="band band--first" aria-labelledby="glance-title">
+  <div class="wrap band-grid">
+    <div class="band-head"><h2 class="band-title" id="glance-title">At a glance</h2></div>
+    <div class="band-body">
+      {% include dated-list.html items=page.timeline %}
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="full-title">
+  <div class="wrap band-grid">
+    <div class="band-head"><h2 class="band-title" id="full-title">Full CV</h2></div>
+    <div class="band-body band-body--wide">
+      <object class="cv-frame" data="{{ site.author.cv | relative_url }}#view=FitH" type="application/pdf" aria-label="Curriculum vitae of {{ site.author.name }} (PDF)">
+        <p class="cv-fallback">This browser can't show the PDF here. <a href="{{ site.author.cv | relative_url }}">Open the CV</a> instead.</p>
+      </object>
+    </div>
+  </div>
+</section>
+{{ content }}
